@@ -1,0 +1,95 @@
+{
+  "description": "Example Google Sheet structure compatible with this MCP server. Row 1 must always contain column headers — all tools derive column mapping from row 1.",
+  "sheets": [
+    {
+      "sheet_name": "Contacts",
+      "purpose": "CRM lead and contact tracking",
+      "headers": ["Name", "Email", "Phone", "Company", "City", "Status", "Notes"],
+      "example_rows": [
+        {
+          "Name": "Alice Smith",
+          "Email": "alice@acme.com",
+          "Phone": "555-0101",
+          "Company": "Acme Corp",
+          "City": "Mumbai",
+          "Status": "Active",
+          "Notes": "Interested in premium plan"
+        },
+        {
+          "Name": "Bob Jones",
+          "Email": "bob@globex.com",
+          "Phone": "555-0102",
+          "Company": "Globex",
+          "City": "Delhi",
+          "Status": "New",
+          "Notes": "Follow up next week"
+        },
+        {
+          "Name": "Carol White",
+          "Email": "carol@initech.com",
+          "Phone": "555-0103",
+          "Company": "Initech",
+          "City": "Bangalore",
+          "Status": "Closed",
+          "Notes": "Contract signed"
+        }
+      ]
+    },
+    {
+      "sheet_name": "Tasks",
+      "purpose": "Task and follow-up tracking",
+      "headers": ["Title", "Assignee", "Due Date", "Priority", "Status", "Related Contact"],
+      "example_rows": [
+        {
+          "Title": "Send proposal to Alice",
+          "Assignee": "Sales Team",
+          "Due Date": "2026-04-01",
+          "Priority": "High",
+          "Status": "In Progress",
+          "Related Contact": "Alice Smith"
+        },
+        {
+          "Title": "Demo call with Bob",
+          "Assignee": "John",
+          "Due Date": "2026-03-25",
+          "Priority": "Medium",
+          "Status": "Pending",
+          "Related Contact": "Bob Jones"
+        }
+      ]
+    }
+  ],
+  "tool_usage_examples": {
+    "read_sheet": {
+      "description": "Read all contacts from the Contacts sheet",
+      "spreadsheet_id": "16XWUhPBHF764_491tbl-doTsgm4dqVwBlgcBfJDzwNY",
+      "range": "Contacts!A1:G100"
+    },
+    "write_row": {
+      "description": "Add a new lead",
+      "spreadsheet_id": "16XWUhPBHF764_491tbl-doTsgm4dqVwBlgcBfJDzwNY",
+      "sheet_name": "Contacts",
+      "row_data": "{\"Name\": \"Dave Kumar\", \"Email\": \"dave@example.com\", \"Phone\": \"555-0199\", \"City\": \"Mumbai\", \"Status\": \"New\"}"
+    },
+    "search_rows": {
+      "description": "Find all leads from Mumbai",
+      "spreadsheet_id": "16XWUhPBHF764_491tbl-doTsgm4dqVwBlgcBfJDzwNY",
+      "sheet_name": "Contacts",
+      "column": "City",
+      "value": "Mumbai"
+    },
+    "update_row": {
+      "description": "Update the status of data row 1 (first contact after headers)",
+      "spreadsheet_id": "16XWUhPBHF764_491tbl-doTsgm4dqVwBlgcBfJDzwNY",
+      "sheet_name": "Contacts",
+      "row_index": 1,
+      "new_data": "{\"Status\": \"Closed\", \"Notes\": \"Deal completed\"}"
+    },
+    "get_sheet_info": {
+      "description": "Get all sheet names and row counts in the spreadsheet",
+      "spreadsheet_id": "16XWUhPBHF764_491tbl-doTsgm4dqVwBlgcBfJDzwNY"
+    }
+  },
+  "how_to_find_spreadsheet_id": "Open your Google Sheet. The URL looks like: https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit. Copy the long string between /d/ and /edit — that is your spreadsheet_id.",
+  "row_index_convention": "update_row uses a 1-based data-row index that does NOT count the header row. row_index=1 means the 2nd row of the spreadsheet (first row of actual data), row_index=2 means the 3rd row, and so on."
+}

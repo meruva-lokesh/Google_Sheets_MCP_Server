@@ -1,0 +1,24 @@
+# Environment variables (contains sensitive paths)
+.env
+
+# Service account key files (NEVER commit these)
+*.json
+!demo_sheet_structure.json
+# Add this line to your .gitignore
+.claude/
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
